@@ -1,29 +1,33 @@
+<p align="center">
+  <img src="./docs/assets/osa-neon-city.svg" alt="OSA: graffiti i opancerzona osa nad neonowym miastem" width="1200" />
+</p>
+
 # LLM Hub
 
-Interaktywny dashboard modeli LLM z analizą generowaną przez Anthropic API.
+**Przeglądarka modeli językowych z kartami i analizą generowaną przez Anthropic.**
 
-## Local development
+Przefiltruj modele według dostawcy i tagów, a następnie otwórz kartę, by uzyskać wstępne porównanie zastosowań.
 
-```bash
-npm install
-npm run dev
-```
+## Co znajdziesz w tej wersji
 
-## Production build
+- Katalog i filtry działają w interfejsie React/Vite.
+- Rozszerzona analiza przechodzi przez `POST /api/analyze`; klucz pozostaje po stronie funkcji.
+- Serwer ogranicza maksymalną długość odpowiedzi i używa modelu skonfigurowanego po swojej stronie.
 
-```bash
-npm run build
-```
+## Pierwszy krok
 
-## Environment
+`npm install`, potem `npm run dev` dla interfejsu. Pełna analiza wymaga środowiska obsługującego funkcję oraz `ANTHROPIC_API_KEY`; ustaw prawidłowy dla konta model przez `ANTHROPIC_MODEL`.
 
-Set these variables in Vercel Project Settings → Environment Variables:
+## Granice tego wydania
 
-```bash
-ANTHROPIC_API_KEY=sk-ant-...
-ANTHROPIC_MODEL=claude-sonnet-5
-```
+Zawartość katalogu nie jest odczytem LIVE, a opisy generowane przez model nie są zweryfikowanym benchmarkiem. Sprawdzaj ceny, wersje i parametry u dostawcy.
 
-`ANTHROPIC_MODEL` is optional. The backend defaults to `claude-sonnet-5`.
+## Zajrzyj do kodu
 
-The browser calls `/api/analyze`. Only the Vercel serverless function contacts Anthropic, so the API key is never exposed to the frontend. The backend also caps output tokens and ignores any client-provided model name.
+- [`src/App.tsx`](./src/App.tsx)
+- [`api/analyze.js`](./api/analyze.js)
+- [`package.json`](./package.json)
+
+---
+
+**OsaTechGPT · Neon City** | [Portfolio](https://osatechgpt.dev)
